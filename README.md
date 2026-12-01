@@ -43,3 +43,11 @@ python evaluation.py
 You can test on new images:
 
 python prediction.py
+
+# pour exécuter en colab
+from google.colab import drive
+drive.mount('/content/drive')
+
+!python /content/DatePalm-CLIP-Research/train.py
+
+
