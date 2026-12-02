@@ -45,9 +45,17 @@ You can test on new images:
 python prediction.py
 
 # pour exécuter en colab
+!git clone https://github.com/nourabid748/DatePalm-CLIP-Research.git
+
 from google.colab import drive
 drive.mount('/content/drive')
 
+cd DatePalm-CLIP-Research
+
 !python /content/DatePalm-CLIP-Research/train.py
+
+!python /content/DatePalm-CLIP-Research/evaluation.py
+
+!python /content/DatePalm-CLIP-Research/prediction.py
 
 
