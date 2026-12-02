@@ -16,8 +16,6 @@ Namoun, Abdallah; Alkhodre, Ahmad B.; Abi Sen, Adnan Ahmad; Alsaawy, Yazed; Almo
 1. Clone the repository
 git clone https://github.com/nourabid748/DatePalm-CLIP-Research.git
 
-cd DatesPalmDiseases
-
 2. Install the required dependencies
 
 pip install -r requirements.txt
