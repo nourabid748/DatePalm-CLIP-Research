@@ -1,6 +1,7 @@
 import os  
 import json  
 import random  
+import re
 from collections import defaultdict  
 
 import numpy as np  
@@ -21,7 +22,8 @@ from sklearn.metrics import ConfusionMatrixDisplay
 
 
 
-data_dir = r"F:\DatesPalmDiseases\dataset"  
+#data_dir = r"F:\DatesPalmDiseases\dataset"  
+data_dir = "/content/drive/MyDrive/Suivi_de_thèse/Code/dataset"
 
 output_dir = os.path.abspath("date_palm_clip_multimodal")  
 os.makedirs(output_dir, exist_ok=True)  
@@ -124,6 +126,7 @@ if any(len(class_to_samples[c]) < 3 for c in class_names):
 
 
 def normalize_class_name(name):
+    name = re.sub(r"^\d+\.\s*", "", name)
     return " ".join(
         name.lower()  
         .replace("_", " ")  
@@ -134,6 +137,11 @@ def normalize_class_name(name):
 
 
 description_templates = {
+    "healthy sample": (
+        "A healthy date palm leaf with normal green coloration "
+        "and no visible disease symptoms."
+    ),
+
     "healthy": (
         "A healthy date palm leaf with normal green coloration "
         "and no visible disease symptoms."
@@ -362,13 +370,21 @@ class CLIPDatePalmClassifier(nn.Module):
 
     def forward(self, pixel_values, input_ids, attention_mask):  
 
-        image_features = self.clip.get_image_features(  
+        vision_outputs = self.clip.vision_model(  
             pixel_values=pixel_values  
         )
 
-        text_features = self.clip.get_text_features(  
+        image_features = self.clip.visual_projection(  
+            vision_outputs.pooler_output  
+        )
+
+        text_outputs = self.clip.text_model(  
             input_ids=input_ids,  
             attention_mask=attention_mask  
+        )
+
+        text_features = self.clip.text_projection(  
+            text_outputs.pooler_output  
         )
 
         image_features = nn.functional.normalize(  
